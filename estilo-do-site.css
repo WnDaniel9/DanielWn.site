@@ -4025,6 +4025,10 @@ body.light-mode .project-arrow:hover:not(:disabled) {
         30px
         42px
         30px !important;
+
+    /* o snap respeita o padding lateral, então o
+       scroll volta até 0 e a seta esquerda se apaga */
+    scroll-padding-inline: 30px;
 }
 
 .projects-section .project-card:first-child {
@@ -4720,6 +4724,8 @@ Bloco definitivo: manter no final do arquivo
 
         padding-left: 10px !important;
         padding-right: 10px !important;
+
+        scroll-padding-inline: 10px;
     }
 
 }
@@ -4733,4 +4739,357 @@ Bloco definitivo: manter no final do arquivo
         min-width: 96% !important;
     }
 
+}
+
+
+/* ==================================================
+   IMPEDE ARRASTAR IMAGENS
+================================================== */
+
+img,
+svg {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* ==================================================
+   TECNOLOGIAS — FAIXA HORIZONTAL ANIMADA (MARQUEE)
+================================================== */
+
+.skills-marquee {
+    --tile-size: 112px;
+    --skills-gap: 30px;
+
+    position: relative;
+    width: min(100%, 1180px);
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    /* espaço para o selo (em cima), o nome (embaixo) e a sombra não serem cortados */
+    padding: 40px 0 46px;
+
+    /* bordas somem suavemente */
+    -webkit-mask-image: linear-gradient(
+        to right, transparent, #000 10%, #000 90%, transparent
+    );
+    mask-image: linear-gradient(
+        to right, transparent, #000 10%, #000 90%, transparent
+    );
+}
+
+.skills-track {
+    display: flex;
+    width: max-content;
+}
+
+.skills-track.is-running {
+    animation: skills-scroll var(--skills-speed, 25s) linear infinite;
+}
+
+.skills-group {
+    display: flex;
+    flex-shrink: 0;
+    gap: var(--skills-gap);
+
+    /* mesmo espaço depois do último card, para o loop ficar contínuo */
+    padding-right: var(--skills-gap);
+}
+
+@keyframes skills-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(var(--skills-shift, -50%)); }
+}
+
+
+/* --- bloco quadrado verde --- */
+
+.skills-marquee .skill-card {
+    position: relative;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--tile-size);
+    height: var(--tile-size);
+    padding: 0;
+
+    border-radius: 24px;
+    border: 1px solid rgba(34, 197, 94, .35);
+    background: rgba(255, 255, 255, .05);
+
+    outline: none;
+    cursor: default;
+
+    transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background-color .3s ease;
+}
+
+.skills-marquee .skill-card i {
+    font-size: calc(var(--tile-size) * .4);
+    margin: 0;
+    color: var(--primary);
+    transition: transform .3s ease;
+}
+
+/* nome: fora do bloco, embaixo dele; aparece no hover */
+.skills-marquee .skill-card h3 {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+
+    margin: 0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--primary);
+
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+/* nível: fora do bloco, acima do canto superior direito; aparece no hover */
+.skills-marquee .skill-card[data-level]::after {
+    content: attr(data-level);
+
+    position: absolute;
+    bottom: calc(100% + 8px);
+    right: 0;
+
+    padding: 4px 9px;
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+
+    color: #071009;
+    background: var(--primary);
+
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+/* hover (mouse) e foco (Tab ou toque no celular) */
+.skills-marquee .skill-card:hover,
+.skills-marquee .skill-card:focus-visible,
+.skills-marquee .skill-card:focus {
+    transform: translateY(-6px);
+    border-color: var(--primary);
+    background: rgba(255, 255, 255, .05);
+    box-shadow: var(--glow);
+}
+
+/* card em destaque fica por cima dos vizinhos */
+.skills-marquee .skill-card:is(:hover, :focus) {
+    z-index: 2;
+}
+
+.skills-marquee .skill-card:is(:hover, :focus) h3 {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.skills-marquee .skill-card:is(:hover, :focus)[data-level]::after {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* --- modo claro --- */
+
+:where(html.light-mode, body.light-mode) .skills-marquee .skill-card {
+    background: rgba(255, 255, 255, .72);
+    border-color: rgba(22, 163, 74, .35);
+    box-shadow: 0 15px 36px rgba(29, 54, 37, .07);
+}
+
+:where(html.light-mode, body.light-mode) .skills-marquee .skill-card:is(:hover, :focus) {
+    background: #ffffff;
+    border-color: var(--primary);
+    box-shadow:
+        0 20px 44px rgba(29, 54, 37, .11),
+        0 0 28px rgba(22, 163, 74, .12);
+}
+
+:where(html.light-mode, body.light-mode) .skills-marquee .skill-card i {
+    color: var(--primary-dark);
+}
+
+:where(html.light-mode, body.light-mode) .skills-marquee .skill-card h3 {
+    color: var(--primary-dark);
+}
+
+:where(html.light-mode, body.light-mode) .skills-marquee .skill-card[data-level]::after {
+    color: #fff;
+    background: var(--primary);
+}
+
+
+/* --- celular --- */
+
+@media (max-width: 768px) {
+
+    .skills-marquee {
+        --tile-size: 96px;
+        --skills-gap: 18px;
+    }
+
+    .skills-marquee .skill-card {
+        border-radius: 20px;
+    }
+
+}
+
+@media (max-width: 390px) {
+
+    .skills-marquee {
+        --tile-size: 88px;
+        --skills-gap: 14px;
+    }
+
+}
+
+
+/* --- quem pediu menos animação no sistema: faixa parada e quebrando linha --- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skills-marquee {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+
+    .skills-track.is-running {
+        animation: none;
+    }
+
+    .skills-track,
+    .skills-group {
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-right: 0;
+    }
+
+    .skills-group + .skills-group {
+        display: none;
+    }
+
+}
+
+
+/* ==================================================
+   FOTO — TECNOLOGIAS EM ÓRBITA
+   (o JS calcula --orbit-x / --orbit-y a cada quadro)
+================================================== */
+
+/* anula as posições fixas e a flutuação antigas de cada bolinha */
+.hero-photo.is-orbiting .tech {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+
+    animation: none;
+    transform: translate3d(var(--orbit-x, 0px), var(--orbit-y, 0px), 0);
+
+    /* posição muda a cada quadro: sem transition no transform */
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+    outline: none;
+    will-change: transform;
+}
+
+/* bolinha em destaque fica por cima de tudo */
+.hero-photo.is-orbiting .tech:is(:hover, :focus) {
+    z-index: 10;
+    border-color: var(--primary);
+}
+
+/* nome: embaixo da bolinha, aparece no hover */
+.hero-photo .tech .tech-name {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--primary);
+
+    opacity: 0;
+    transform: translate(-50%, -4px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+/* nível: acima da bolinha, aparece no hover */
+.hero-photo .tech[data-level]::after {
+    content: attr(data-level);
+
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+
+    padding: 4px 9px;
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1;
+    white-space: nowrap;
+    text-transform: uppercase;
+
+    color: #071009;
+    background: var(--primary);
+
+    opacity: 0;
+    transform: translate(-50%, 4px);
+    transition: opacity .3s ease, transform .3s ease;
+    pointer-events: none;
+}
+
+.hero-photo .tech:is(:hover, :focus) .tech-name {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.hero-photo .tech:is(:hover, :focus)[data-level]::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* cores de destaque no hover para as bolinhas novas */
+.ts:hover i     { color: #3178c6; }
+.react:hover i  { color: #61dafb; }
+.sql:hover i    { color: #4db6ff; }
+
+/* modo claro */
+:where(html.light-mode, body.light-mode) .hero-photo .tech .tech-name {
+    color: var(--primary-dark);
+}
+
+:where(html.light-mode, body.light-mode) .hero-photo .tech[data-level]::after {
+    color: #fff;
 }

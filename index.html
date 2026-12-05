@@ -26,6 +26,11 @@
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     >
+    <!-- Devicon: logos de tecnologias (Three.js, C#, .NET, Tailwind...) -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"
+    >
     <link
         rel="stylesheet"
         href="https://unpkg.com/aos@2.3.4/dist/aos.css"
@@ -129,41 +134,58 @@
                         alt="Foto de Winicius Daniel"
                     >
 
-                    <div class="tech python" title="Python">
-    <span class="parallax">
-        <i class="fa-brands fa-python"></i>
-    </span>
-</div>
+                    <!--
+                        Tecnologias em órbita. O JS posiciona e gira cada uma.
+                        data-level = nível que aparece ao passar o mouse.
+                    -->
+                    <div class="tech react" data-level="Intermediate" tabindex="0">
+                        <span class="parallax">
+                            <i class="fa-brands fa-react" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">React</span>
+                    </div>
 
-<div class="tech html" title="HTML5">
-    <span class="parallax">
-        <i class="fa-brands fa-html5"></i>
-    </span>
-</div>
+                    <div class="tech ts" data-level="Intermediate" tabindex="0">
+                        <span class="parallax">
+                            <i class="devicon-typescript-plain" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">TypeScript</span>
+                    </div>
 
-<div class="tech css" title="CSS3">
-    <span class="parallax">
-        <i class="fa-brands fa-css3-alt"></i>
-    </span>
-</div>
+                    <div class="tech js" data-level="Advanced" tabindex="0">
+                        <span class="parallax">
+                            <i class="fa-brands fa-js" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">JavaScript</span>
+                    </div>
 
-<div class="tech js" title="JavaScript">
-    <span class="parallax">
-        <i class="fa-brands fa-js"></i>
-    </span>
-</div>
+                    <div class="tech html" data-level="Advanced" tabindex="0">
+                        <span class="parallax">
+                            <i class="fa-brands fa-html5" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">HTML5</span>
+                    </div>
 
-<div class="tech java" title="Java">
-    <span class="parallax">
-        <i class="fa-brands fa-java"></i>
-    </span>
-</div>
+                    <div class="tech css" data-level="Advanced" tabindex="0">
+                        <span class="parallax">
+                            <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">CSS3</span>
+                    </div>
 
-<div class="tech git" title="Git">
-    <span class="parallax">
-        <i class="fa-brands fa-git-alt"></i>
-    </span>
-</div>
+                    <div class="tech sql" data-level="Advanced" tabindex="0">
+                        <span class="parallax">
+                            <i class="fa-solid fa-database" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">SQL</span>
+                    </div>
+
+                    <div class="tech python" data-level="Advanced" tabindex="0">
+                        <span class="parallax">
+                            <i class="fa-brands fa-python" aria-hidden="true"></i>
+                        </span>
+                        <span class="tech-name">Python</span>
+                    </div>
                 </div>
             </div>
         </section>
@@ -563,6 +585,95 @@
 
             </article>
 
+            
+            <!-- ========================================
+                 PROJETO 04 - Weather App
+            ========================================= -->
+
+
+            <article class="project-card">
+
+                     <div class="project-image">
+                        <img
+                            src="imagens/01-inicio-weather-lab.png"
+                            alt="Weather App"
+                        />
+                    </div>
+
+
+                <div class="project-content">
+
+               
+
+                    <h3>
+                        Weather Lab
+                    </h3>
+
+
+                    <p>
+                        Aplicação desenvolvida em React,
+                        TypeScript e CSS, criada para fornecer
+                        informações meteorológicas em tempo real
+                        com uma interface moderna e responsiva.
+                    </p>
+
+
+                    <div class="project-tech">
+
+                        <span>React</span>
+
+                        <span>TypeScript</span>
+
+                        <span>CSS</span>
+
+                    </div>
+
+
+                    <div class="project-buttons">
+
+                        <a
+                            class="btn secondary-btn"
+                            href="https://github.com/WnDaniel9/weather-lab"
+                            onclick="mostrarToast(
+                                event,
+                                'Redirecionando para o GitHub do Weather App!'
+                            )"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i
+                                class="fa-brands fa-github"
+                                aria-hidden="true"
+                            ></i>
+
+                            GitHub
+                        </a>
+
+
+                        <a
+                            class="btn"
+                            href="https://weather-lab-wn.vercel.app/"
+                            onclick="mostrarToast(
+                                event,
+                                'Indo para o Weather-Lab!'
+                            )"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i
+                                class="fa-solid fa-arrow-up-right-from-square"
+                                aria-hidden="true"
+                            ></i>
+
+                            Projeto
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
 
         </div>
         <!-- FIM PROJECTS-GRID -->
@@ -590,57 +701,121 @@
                 <h2>Tecnologias</h2>
             </div>
 
-            <div class="skills-grid">
-                <article class="skill-card">
-                    <i class="fa-brands fa-html5" aria-hidden="true"></i>
-                    <h3>HTML5</h3>
-                    <p></p>
-                </article>
+            <!--
+                Faixa que roda sozinha; o JS repete o grupo para o loop ficar contínuo.
+                Para adicionar uma tecnologia: copie um <article> e troque o ícone e o nome.
+                O nível que aparece no canto ao passar o mouse vem de data-level
+                (sem data-level, o selo não aparece).
+            -->
+            <div class="skills-marquee">
+                <div class="skills-track">
+                    <div class="skills-group">
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-brands fa-html5" aria-hidden="true"></i>
+                            <h3>HTML5</h3>
+                        </article>
 
-                <article class="skill-card">
-                    <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
-                    <h3>CSS3</h3>
-                    <p></p>
-                </article>
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-brands fa-css3-alt" aria-hidden="true"></i>
+                            <h3>CSS3</h3>
+                        </article>
 
-                <article class="skill-card">
-                    <i class="fa-brands fa-js" aria-hidden="true"></i>
-                    <h3>JavaScript</h3>
-                    <p></p>
-                </article>
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-brands fa-js" aria-hidden="true"></i>
+                            <h3>JavaScript</h3>
+                        </article>
 
-                <article class="skill-card">
-                    <i class="fa-brands fa-java" aria-hidden="true"></i>
-                    <h3>Java</h3>
-                    <p></p>
-                </article>
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="devicon-typescript-plain" aria-hidden="true"></i>
+                            <h3>TypeScript</h3>
+                        </article>
 
-                <article class="skill-card">
-                    <i class="fa-brands fa-python" aria-hidden="true"></i>
-                    <h3>Python</h3>
-                    <p></p>
-                </article>
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="fa-brands fa-react" aria-hidden="true"></i>
+                            <h3>React</h3>
+                        </article>
 
-                <article class="skill-card">
-                    <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
-                    <h3>Git</h3>
-                    <p></p>
-                </article>
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="devicon-threejs-original" aria-hidden="true"></i>
+                            <h3>Three.js</h3>
+                        </article>
 
-                <article class="skill-card">
-                    <i class="fa-brands fa-react" aria-hidden="true"></i>
-                    <h3>React</h3>
-                </article>
-                
-            <article class="skill-card">
-                <i class="fa-solid fa-code" aria-hidden="true"></i>
-                <h3>TypeScript</h3>
-            </article>
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="fa-solid fa-cube" aria-hidden="true"></i>
+                            <h3>React Three Fiber</h3>
+                        </article>
 
-            <article class="skill-card">
-                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                <h3>Vite</h3>
-                </article>
+                        <article class="skill-card" tabindex="0" data-level="Basic">
+                            <i class="devicon-vitejs-plain" aria-hidden="true"></i>
+                            <h3>Vite</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="devicon-tailwindcss-plain" aria-hidden="true"></i>
+                            <h3>Tailwind CSS</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Basic">
+                            <i class="devicon-nodejs-plain" aria-hidden="true"></i>
+                            <h3>Node.js</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="fa-brands fa-npm" aria-hidden="true"></i>
+                            <h3>npm</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Intermediate">
+                            <i class="fa-brands fa-java" aria-hidden="true"></i>
+                            <h3>Java</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-brands fa-python" aria-hidden="true"></i>
+                            <h3>Python</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Basic">
+                            <i class="devicon-c-plain" aria-hidden="true"></i>
+                            <h3>C</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Basic">
+                            <i class="devicon-csharp-plain" aria-hidden="true"></i>
+                            <h3>C#</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Basic">
+                            <i class="devicon-dot-net-plain" aria-hidden="true"></i>
+                            <h3>.NET</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-solid fa-database" aria-hidden="true"></i>
+                            <h3>SQL</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-brands fa-git-alt" aria-hidden="true"></i>
+                            <h3>Git</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="fa-brands fa-github" aria-hidden="true"></i>
+                            <h3>GitHub</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Basic">
+                            <i class="devicon-eslint-plain" aria-hidden="true"></i>
+                            <h3>ESLint</h3>
+                        </article>
+
+                        <article class="skill-card" tabindex="0" data-level="Advanced">
+                            <i class="devicon-vercel-plain" aria-hidden="true"></i>
+                            <h3>Vercel</h3>
+                        </article>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -917,7 +1092,7 @@
                     </a>
 
                     <a
-                        href="https://twitter.com/Trashyukon9"
+                        href="https://twitter.com/twyukon9"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="X"

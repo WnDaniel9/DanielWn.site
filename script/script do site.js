@@ -12,14 +12,311 @@ document.addEventListener("DOMContentLoaded", () => {
     initReveal();
     initScrollEffects();
     initCursorGlow();
+    initTechOrbit();
     initHeroParallax();
     initTiltEffect();
 
     /* CARROSSEL */
     initProjectCarousel();
 
+    /* FAIXA DE TECNOLOGIAS */
+    initSkillsMarquee();
+
     initAOS();
     updateFooterYear();
+
+});
+
+
+/*==================================================
+FAIXA DE TECNOLOGIAS (MARQUEE)
+==================================================*/
+
+function initSkillsMarquee() {
+
+    const marquee =
+        document.querySelector(".skills-marquee");
+
+    const track =
+        marquee?.querySelector(".skills-track");
+
+    const group =
+        track?.querySelector(".skills-group");
+
+    if (!marquee || !track || !group) {
+        return;
+    }
+
+    /* velocidade da faixa em pixels por segundo */
+    const SPEED = 90; /* pixels por segundo */
+
+
+    /*
+    Repete o grupo até a faixa ficar com pelo menos
+    "largura visível + 1 grupo". A animação anda
+    exatamente a largura de 1 grupo e recomeça,
+    então o loop fica contínuo, sem buraco nem pulo.
+    As cópias ficam escondidas dos leitores de tela.
+    */
+
+    function build() {
+
+        track
+            .querySelectorAll(".skills-group[aria-hidden]")
+            .forEach(copy => copy.remove());
+
+        const groupWidth =
+            group.getBoundingClientRect().width;
+
+        if (!groupWidth) {
+            return;
+        }
+
+        const copies =
+            Math.ceil(marquee.clientWidth / groupWidth) + 1;
+
+        for (let i = 0; i < copies; i++) {
+
+            const clone =
+                group.cloneNode(true);
+
+            clone.setAttribute("aria-hidden", "true");
+
+            /* cópias não recebem foco pelo Tab */
+            clone
+                .querySelectorAll("[tabindex]")
+                .forEach(card => card.setAttribute("tabindex", "-1"));
+
+            track.appendChild(clone);
+
+        }
+
+        track.style.setProperty(
+            "--skills-shift",
+            `-${groupWidth}px`
+        );
+
+        track.style.setProperty(
+            "--skills-speed",
+            `${groupWidth / SPEED}s`
+        );
+
+        track.classList.add("is-running");
+
+    }
+
+
+    build();
+
+
+    /* refaz quando a largura da tela muda */
+
+    let lastWidth =
+        marquee.clientWidth;
+
+    let resizeTimer;
+
+    window.addEventListener("resize", () => {
+
+        clearTimeout(resizeTimer);
+
+        resizeTimer = setTimeout(() => {
+
+            if (marquee.clientWidth !== lastWidth) {
+                lastWidth = marquee.clientWidth;
+                build();
+            }
+
+        }, 200);
+
+    });
+
+
+    /* refaz quando os ícones terminarem de carregar */
+
+    document.fonts?.ready.then(build);
+
+
+    /*
+    Mouse em cima (ou card em foco): a faixa não para,
+    só desacelera até HOVER_SPEED da velocidade normal.
+    A velocidade muda aos poucos, sem tranco, e a
+    posição da faixa não pula.
+    */
+
+    const HOVER_SPEED = 0.6;
+
+    let targetRate = 1;
+    let currentRate = 1;
+    let rafId = null;
+
+    function getAnimation() {
+        return track.getAnimations?.()[0];
+    }
+
+    function easeSpeed() {
+
+        currentRate +=
+            (targetRate - currentRate) * 0.08;
+
+        if (Math.abs(targetRate - currentRate) < 0.005) {
+            currentRate = targetRate;
+        }
+
+        const animation = getAnimation();
+
+        if (animation) {
+            animation.playbackRate = currentRate;
+        }
+
+        rafId = currentRate === targetRate
+            ? null
+            : requestAnimationFrame(easeSpeed);
+
+    }
+
+    function setSpeed(rate) {
+
+        targetRate = rate;
+
+        if (!rafId) {
+            rafId = requestAnimationFrame(easeSpeed);
+        }
+
+    }
+
+    marquee.addEventListener("mouseenter", () => setSpeed(HOVER_SPEED));
+    marquee.addEventListener("mouseleave", () => setSpeed(1));
+    marquee.addEventListener("focusin", () => setSpeed(HOVER_SPEED));
+    marquee.addEventListener("focusout", () => setSpeed(1));
+
+}
+
+
+/*==================================================
+TECNOLOGIAS EM ÓRBITA AO REDOR DA FOTO
+==================================================*/
+
+function initTechOrbit() {
+
+    const photo =
+        document.querySelector(".hero-photo");
+
+    const img =
+        photo?.querySelector("img");
+
+    const techs =
+        photo ? [...photo.querySelectorAll(".tech")] : [];
+
+    if (!photo || !img || !techs.length) {
+        return;
+    }
+
+    /* segundos para dar uma volta completa (sentido horário) */
+    const SECONDS_PER_TURN = 40;
+
+    /* velocidade com o mouse em cima de uma bolinha (0.15 = 15%) */
+    const HOVER_SPEED = 0.15;
+
+    const reduceMotion =
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+    /* espalha as bolinhas igualmente pelo círculo, começando no topo */
+
+    const startAngles =
+        techs.map((_, index) =>
+            -Math.PI / 2 + (index / techs.length) * Math.PI * 2
+        );
+
+    let rotation = 0;
+    let rate = 1;
+    let targetRate = 1;
+    let lastTime = performance.now();
+
+
+    function place() {
+
+        const centerX = photo.clientWidth / 2;
+        const centerY = photo.clientHeight / 2;
+
+        const photoRadius = img.offsetWidth / 2;
+
+        techs.forEach((tech, index) => {
+
+            const size = tech.offsetWidth;
+
+            /* órbita encostada na borda da foto */
+            const radius = photoRadius + size * 0.45;
+
+            const angle = startAngles[index] + rotation;
+
+            const x = centerX + Math.cos(angle) * radius - size / 2;
+            const y = centerY + Math.sin(angle) * radius - size / 2;
+
+            tech.style.setProperty("--orbit-x", `${x}px`);
+            tech.style.setProperty("--orbit-y", `${y}px`);
+
+        });
+
+    }
+
+
+    function tick(now) {
+
+        /* limita o salto quando a aba volta do segundo plano */
+        const delta =
+            Math.min((now - lastTime) / 1000, 0.1);
+
+        lastTime = now;
+
+        /* troca de velocidade suave, sem tranco */
+        rate += (targetRate - rate) * 0.08;
+
+        rotation +=
+            ((Math.PI * 2) / SECONDS_PER_TURN) * delta * rate;
+
+        place();
+
+        requestAnimationFrame(tick);
+
+    }
+
+
+    photo.classList.add("is-orbiting");
+
+    place();
+
+    if (!reduceMotion) {
+        requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", place);
+
+
+    /* mouse ou foco numa bolinha: órbita desacelera */
+
+    techs.forEach(tech => {
+
+        tech.addEventListener("mouseenter", () => { targetRate = HOVER_SPEED; });
+        tech.addEventListener("mouseleave", () => { targetRate = 1; });
+        tech.addEventListener("focus", () => { targetRate = HOVER_SPEED; });
+        tech.addEventListener("blur", () => { targetRate = 1; });
+
+    });
+
+}
+
+
+/*==================================================
+IMPEDE ARRASTAR IMAGENS
+==================================================*/
+
+document.addEventListener("dragstart", event => {
+
+    if (event.target.closest?.("img, svg, picture")) {
+        event.preventDefault();
+    }
 
 });
 
